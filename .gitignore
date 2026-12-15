@@ -1,4 +1,3 @@
-
 # Python
 __pycache__/
 *.py[cod]
@@ -21,11 +20,11 @@ env/
 .env
 .env.*
 
-# Raw and processed datasets
+# Dataset
 data/raw/*
 data/processed/*
 
-# Keep directory placeholders
+# Preserve dataset directory placeholders
 !data/raw/images/.gitkeep
 !data/raw/masks/.gitkeep
 !data/raw/metadata/.gitkeep
@@ -36,7 +35,6 @@ data/processed/*
 *.pt
 *.ckpt
 *.onnx
-checkpoints/
 
 # Generated results
 results/figures/*

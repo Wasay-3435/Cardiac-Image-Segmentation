@@ -1,10 +1,14 @@
+# Deep Learning
+torch
+torchvision
+torchaudio
 
-# Data processing
+# Data Processing
 numpy
 pandas
 scipy
 
-# Image processing
+# Image Processing
 opencv-python
 Pillow
 
@@ -12,10 +16,10 @@ Pillow
 matplotlib
 seaborn
 
-# Machine learning utilities
+# Machine Learning
 scikit-learn
 
-# Configuration and utilities
+# Utilities
 PyYAML
 tqdm
 openpyxl
