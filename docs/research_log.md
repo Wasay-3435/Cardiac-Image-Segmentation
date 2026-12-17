@@ -104,3 +104,141 @@ This raises a potential data leakage concern: related frames could be distribute
 5. Design a leakage-resistant train/validation/test split.
 
 **Day 1 status:** Medical imaging fundamentals, segmentation concepts, dataset inventory, image/mask inspection, RLE investigation, and preliminary data-quality assessment completed.
+
+
+## Day 2 — Image Preprocessing and Dataset Analysis
+
+### 1. Original image characteristics
+
+Investigated the original 512 × 512 grayscale images.
+
+An inspected sample had:
+- Data type: uint8.
+- Intensity range: 19–227.
+- Mean intensity: 113.91.
+- Standard deviation: 47.72.
+- 166 unique intensity values.
+
+### 2. Intensity normalization
+
+Compared two normalization methods:
+
+**Scale normalization**
+
+I_scaled = I / 255
+
+**Min-max normalization**
+
+I_minmax = (I - I_min) / (I_max - I_min)
+
+For the inspected sample, min-max normalization increased the standard deviation from approximately 0.1871 to 0.2294.
+
+Scale normalization was retained as the initial baseline because it preserves the original relative intensity scaling without independently stretching each image.
+
+No permanent normalization pipeline has been applied to the raw dataset.
+
+### 3. Image resizing and interpolation
+
+Compared resolutions of:
+- 512 × 512.
+- 256 × 256.
+- 128 × 128.
+
+The inspected image retained its general appearance at lower resolutions, although finer spatial details were reduced.
+
+Nearest-neighbor interpolation was used for masks. The foreground percentage remained approximately 23.08% across all three resolutions for the inspected sample.
+
+The original 512 × 512 resolution remains the baseline.
+
+### 4. ROI and cropping investigation
+
+Calculated the foreground bounding box for a sample image:
+
+- Bounding-box dimensions: 348 × 237.
+- Exact ROI cropping removed substantial surrounding context.
+- A 10% margin was added around the bounding box.
+- The padded ROI measured 416 × 283.
+- All foreground pixels were preserved.
+
+However, mask-derived cropping requires the ground-truth mask and cannot directly be used during inference.
+
+ROI cropping was not adopted.
+
+### 5. Dataset-wide intensity analysis
+
+All 1,717 images were analyzed.
+
+| Statistic | Minimum | Mean | Median | Maximum |
+|---|---:|---:|---:|---:|
+| Per-image mean intensity | 65.04 | 106.62 | 104.11 | 156.13 |
+| Per-image standard deviation | 29.10 | 43.63 | 42.53 | 61.75 |
+
+All images were verified to have dimensions of 512 × 512.
+
+Visual inspection of statistical outliers showed substantial brightness and intensity variation. Statistical extremes were not automatically classified as corrupted images.
+
+### 6. Dataset-wide mask analysis
+
+All 1,717 masks were analyzed.
+
+Foreground area statistics:
+
+- Mean: 15.46%.
+- Standard deviation: 5.18 percentage points.
+- Minimum: 3.50%.
+- 25th percentile: 11.76%.
+- Median: 15.40%.
+- 75th percentile: 18.70%.
+- Maximum: 32.08%.
+
+A large difference in foreground area exists between some filename groups.
+
+The inspected extreme masks appeared coherent, but their anatomical meaning was not independently verified.
+
+Mask intensity distribution:
+- 1,671 masks contain exactly two unique intensity values.
+- 46 masks contain more than two unique intensity values.
+
+### 7. Foreground spatial distribution
+
+Calculated normalized foreground centroids and boundary margins for all 1,717 masks.
+
+Mean normalized foreground center:
+
+- X: 0.5466.
+- Y: 0.5682.
+
+Median normalized boundary margins:
+
+- Left: 0.2793.
+- Right: 0.1738.
+- Top: 0.3555.
+- Bottom: 0.2461.
+
+The target regions are concentrated in a relatively consistent area but show meaningful spatial variation. Some targets approach image boundaries.
+
+A fixed center crop or single shared bounding box is therefore not justified.
+
+### 8. Provisional preprocessing decisions
+
+| Component | Decision |
+|---|---|
+| Input dimensions | 512 × 512 |
+| Image channels | Grayscale |
+| Image dtype | float32 |
+| Intensity scaling | Divide by 255 |
+| Image interpolation | Bilinear if resizing |
+| Mask interpolation | Nearest neighbor |
+| ROI cropping | Not adopted |
+| Segmentation targets | Original PNG masks |
+| Raw dataset | Preserve unchanged |
+
+### 9. Outstanding investigations
+
+1. Verify the semantics of the 46 masks with intermediate intensity values.
+2. Establish the meaning of filename-derived groups.
+3. Investigate the CSV RLE and PNG mask discrepancies.
+4. Design a leakage-resistant dataset split.
+5. Evaluate normalization and preprocessing choices during model experiments.
+
+**Day 2 status:** Image preprocessing fundamentals, normalization, resizing, interpolation, ROI analysis, dataset-wide intensity analysis, foreground-area analysis, and spatial distribution analysis completed.
