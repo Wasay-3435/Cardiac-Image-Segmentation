@@ -242,3 +242,101 @@ A fixed center crop or single shared bounding box is therefore not justified.
 5. Evaluate normalization and preprocessing choices during model experiments.
 
 **Day 2 status:** Image preprocessing fundamentals, normalization, resizing, interpolation, ROI analysis, dataset-wide intensity analysis, foreground-area analysis, and spatial distribution analysis completed.
+
+# Day 3 — Segmentation Methodology and PyTorch Fundamentals
+
+## 1. Objectives
+
+The objective of Day 3 was to understand the theoretical and practical foundations of image segmentation, particularly the concepts required to develop a transformer-based cardiac image segmentation model.
+
+## 2. Topics Studied
+
+### 2.1 Semantic Segmentation
+- Understood semantic segmentation and its distinction from image classification and object detection.
+- Studied input images, ground-truth masks, probability maps, and predicted segmentation masks.
+- Reviewed binary segmentation for foreground and background regions.
+
+### 2.2 U-Net Architecture
+- Studied the encoder, bottleneck, and decoder.
+- Understood convolutional layers, learnable kernels, feature maps, and max pooling.
+- Studied upsampling and skip connections.
+- Reviewed the role of the final 1×1 convolution and sigmoid activation in binary segmentation.
+
+### 2.3 CNNs and Transformers
+- Compared convolutional neural networks and Transformer architectures.
+- Studied image patching and tokenization.
+- Calculated token counts for different patch sizes using a 512 × 512 image.
+- Reviewed the advantages and computational considerations of self-attention.
+
+### 2.4 Self-Attention and Transformer Encoder
+- Studied Query, Key, and Value projections.
+- Reviewed scaled dot-product attention:
+
+  Attention(Q,K,V) = softmax(QKᵀ / √dₖ)V
+
+- Studied multi-head attention, positional embeddings, residual connections, Layer Normalization, and feed-forward networks.
+- Reviewed the Transformer encoder structure.
+
+### 2.5 Transformer-Based Segmentation Architectures
+Reviewed:
+- Vision Transformer (ViT)
+- TransUNet
+- UNETR
+- Swin-UNet
+
+No final architecture was selected. Architecture selection will follow dataset validation and experimental planning.
+
+### 2.6 Dataset Splitting and Data Leakage
+- Studied training, validation, and test datasets.
+- Investigated potential filename-based image groups.
+- Identified 42 potential groups among 1,717 images.
+- Established that filename prefixes cannot yet be confirmed as patient or procedure identifiers.
+- Identified the risk of data leakage if correlated frames are distributed across different subsets.
+
+### 2.7 Segmentation Evaluation Metrics
+Studied:
+- True Positive, False Positive, False Negative, and True Negative.
+- Dice Score.
+- Intersection over Union (IoU).
+- Precision, Recall, and F1 Score.
+- Hausdorff Distance (HD) and HD95.
+
+Dice and IoU measure segmentation overlap, while Hausdorff metrics measure boundary displacement.
+
+### 2.8 Segmentation Loss Functions
+Studied:
+- Binary Cross-Entropy (BCE) Loss.
+- Soft Dice Loss.
+- Combined BCE and Dice Loss.
+
+Reviewed the distinction between evaluation metrics and differentiable training objectives.
+
+### 2.9 PyTorch Dataset and DataLoader
+Implemented a basic PyTorch Dataset to load corresponding cardiac images and masks.
+
+Verified:
+- Total image samples: 1,717.
+- Image tensor shape: [1, 512, 512].
+- Mask tensor shape: [1, 512, 512].
+- Image and mask data types: float32.
+- Image normalization: division by 255.
+- Batch size: 4.
+- Batch image shape: [4, 1, 512, 512].
+- Batch mask shape: [4, 1, 512, 512].
+
+The data-loading experiment completed successfully.
+
+## 3. Practical Work
+
+Notebook created:
+
+`notebooks/03_segmentation_methodology.ipynb`
+
+Practical exercises covered:
+- NumPy experiments for feature-map concatenation.
+- Image patch and token calculations.
+- Toy self-attention calculations.
+- Evaluation metric calculations.
+- Hausdorff Distance implementation.
+- PyTorch Dataset and DataLoader implementation.
+
