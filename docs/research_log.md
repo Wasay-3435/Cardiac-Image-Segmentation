@@ -340,3 +340,123 @@ Practical exercises covered:
 - Hausdorff Distance implementation.
 - PyTorch Dataset and DataLoader implementation.
 
+# Day 4 — Dataset Validation, Experimental Design and Preprocessing
+
+## 1. Dataset Integrity
+
+Validated correspondence between the image, mask, and CSV annotation identifiers.
+
+- Images: 1,717
+- PNG masks: 1,717
+- CSV annotation IDs: 1,717
+- Missing or unmatched identifiers: 0
+
+All samples have corresponding image, mask, and CSV entries.
+
+## 2. Intermediate Mask Intensities
+
+Investigated the 46 masks containing pixel intensities between 1 and 254.
+
+- 1,671 masks contain only 0 and 255.
+- 46 masks contain intermediate values.
+- Intermediate pixels are concentrated near mask boundaries.
+- Across the 46 affected masks, approximately 93.18% of intermediate pixels were within 3 pixels of the binary boundary.
+
+The spatial distribution is consistent with boundary smoothing or antialiasing, although the exact origin remains unverified.
+
+## 3. PNG Masks and CSV RLE Discrepancy
+
+Investigated the relationship between PNG masks and CSV RLE annotations.
+
+Multiple decoding conventions were tested. The tested RLE decoding did not reproduce the corresponding PNG mask. A cross-dataset comparison also failed to identify a convincing match.
+
+Both annotation sources remain preserved. PNG masks are selected as the provisional primary annotation source for initial experiments. The CSV discrepancy remains unresolved.
+
+## 4. Filename Groups and Potential Data Leakage
+
+Identified 42 potential groups using the filename prefix before the final frame-number component.
+
+- Total images: 1,717
+- Potential groups: 42
+- Largest group: 97 images
+- Smallest groups: 3 images
+- Groups with consecutive frame numbers: 33
+- Groups with missing frame numbers: 9
+
+These groups are treated as provisional sequence identifiers. Their patient/procedure-level meaning has not been verified.
+
+## 5. Group-aware Dataset Split
+
+Evaluated 1,000 candidate group-aware splits and selected random seed 464.
+
+| Subset | Images | Percentage | Groups |
+|---|---:|---:|---:|
+| Training | 1,203 | 70.06% | 28 |
+| Validation | 255 | 14.85% | 7 |
+| Testing | 259 | 15.08% | 7 |
+
+No group overlaps between the three subsets.
+
+The split manifest was saved as `data/processed/split_manifest.csv`. It contains 1,717 unique image identifiers.
+
+The test set is reserved for final evaluation.
+
+## 6. Mask Threshold and Topology Investigation
+
+Compared binary conversion thresholds 1, 127, and 254.
+
+Among the 46 masks containing intermediate intensities:
+
+- Threshold 1 produced multiple connected components in 34 masks.
+- Threshold 127 produced exactly one connected component in all 46 masks.
+- Threshold 254 produced multiple connected components in all 46 masks.
+
+The remaining 1,671 masks were already binary. Of these, 88 contained multiple connected components.
+
+Visual inspection and component-size analysis showed that most secondary components were small. No connected-component filtering or morphological operations were adopted.
+
+Threshold 127 was selected as a provisional binary-mask conversion policy. Original PNG masks remain unchanged.
+
+## 7. Final Preprocessing Design
+
+The preprocessing pipeline uses:
+
+- Input image: grayscale PNG, 512 × 512.
+- Image dtype: float32.
+- Image normalization: division by 255.
+- Mask source: original PNG mask.
+- Mask threshold: 127.
+- Binary mask values: 0 and 1.
+- Output image and mask shape: 1 × 512 × 512.
+- No resizing or cropping.
+- No morphological operations.
+
+## 8. Full Dataset Validation
+
+Tested the preprocessing implementation on all 1,717 samples.
+
+All six validation checks passed:
+
+- Image dimensions.
+- Mask dimensions.
+- Image dtype.
+- Mask dtype.
+- Image intensity range.
+- Binary mask values.
+
+Result: 1,717 / 1,717 samples passed all checks.
+
+## 9. Remaining Limitations
+
+1. The relationship between PNG masks and CSV RLE annotations remains unresolved.
+2. The exact origin of intermediate mask intensities is unverified.
+3. Filename groups have not been confirmed as patient- or procedure-level identifiers.
+4. Threshold 127 is provisional and requires further validation against annotation evidence.
+
+## 10. Next Steps
+
+- Finalize reusable preprocessing code.
+- Build a PyTorch Dataset using the saved split manifest.
+- Validate DataLoader behavior for all three subsets.
+- Establish a baseline segmentation model.
+- Begin controlled model experiments with reproducible configurations.
