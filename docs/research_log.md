@@ -460,3 +460,46 @@ Result: 1,717 / 1,717 samples passed all checks.
 - Validate DataLoader behavior for all three subsets.
 - Establish a baseline segmentation model.
 - Begin controlled model experiments with reproducible configurations.
+
+## Day 5 — PyTorch Dataset and DataLoader
+
+### Objective
+Implement a reusable PyTorch Dataset and DataLoaders for loading cardiac X-ray images and their corresponding segmentation masks.
+
+### Implementation
+- Created `src/cardiac_segmentation/data/dataset.py`.
+- Implemented `CardiacSegmentationDataset` using PyTorch's `Dataset` class.
+- Loaded image-mask pairs using the Day 4 preprocessing function.
+- Converted NumPy arrays into PyTorch tensors.
+- Created separate training, validation, and test datasets.
+- Created DataLoaders with batch size 4.
+
+### Dataset Split
+| Split | Samples |
+|---|---:|
+| Training | 1,203 |
+| Validation | 255 |
+| Test | 259 |
+| Total | 1,717 |
+
+### DataLoader Results
+| Split | Batches |
+|---|---:|
+| Training | 301 |
+| Validation | 64 |
+| Test | 65 |
+
+### Validation
+- Image batch shape: `(4, 1, 512, 512)`.
+- Mask batch shape: `(4, 1, 512, 512)`.
+- Image and mask dtype: `float32`.
+- Image values normalized to `[0, 1]`.
+- Mask values are binary `{0, 1}`.
+- Visually inspected four image-mask pairs.
+- Confirmed that the Dataset and DataLoader pipeline works correctly.
+
+### Outcome
+The PyTorch data-loading pipeline is implemented and validated. The data is ready to be supplied to a cardiac image segmentation model.
+
+### Next Steps
+Begin segmentation model implementation and establish a baseline architecture.
