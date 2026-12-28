@@ -503,3 +503,46 @@ The PyTorch data-loading pipeline is implemented and validated. The data is read
 
 ### Next Steps
 Begin segmentation model implementation and establish a baseline architecture.
+
+### Day 6 — U-Net Architecture Implementation and Validation
+
+**Objective:** Implement and validate a U-Net architecture for binary cardiac image segmentation.
+
+**Implementation:**
+- Implemented DoubleConv blocks using two 3×3 convolution layers with ReLU activations.
+- Implemented the encoder with four feature-extraction stages.
+- Implemented the bottleneck with 1,024 feature channels.
+- Implemented decoder blocks using transposed convolutions and skip connections.
+- Implemented a final 1×1 convolution producing one output channel.
+- Integrated all components into the complete UNet model.
+
+**Architecture specifications:**
+- Input channels: 1
+- Output channels: 1
+- Input resolution: 512×512
+- Total parameters: 31,030,593
+- Trainable parameters: 31,030,593
+- Output: single-channel logits.
+
+**Validation results:**
+- Successfully tested forward passes at 128×128, 256×256 and 512×512.
+- Verified that output spatial dimensions match input dimensions.
+- Successfully tested a real training sample through the Dataset, DataLoader and U-Net.
+- Confirmed input, mask and output tensors have shape (1, 1, 512, 512).
+- Confirmed tensors use float32.
+- Applied sigmoid to convert logits into probabilities.
+- Visualized the original X-ray, ground-truth mask and untrained model probabilities.
+
+**Initial prediction observation:**
+The untrained model produced probabilities close to 0.5, with a minimum of 0.5037, maximum of 0.5059 and mean of 0.5048. This is expected before training and does not indicate segmentation performance.
+
+**Hardware environment:**
+- CPU execution.
+- CUDA unavailable.
+- System RAM: approximately 7.6 GB.
+- Full-resolution single-sample inference completed successfully.
+
+**Limitations:**
+The architecture has been validated structurally and computationally, but segmentation accuracy has not yet been evaluated. Model training and quantitative evaluation remain future tasks.
+
+**Outcome:** U-Net implementation and initial validation completed.
