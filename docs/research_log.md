@@ -546,3 +546,36 @@ The untrained model produced probabilities close to 0.5, with a minimum of 0.503
 The architecture has been validated structurally and computationally, but segmentation accuracy has not yet been evaluated. Model training and quantitative evaluation remain future tasks.
 
 **Outcome:** U-Net implementation and initial validation completed.
+
+
+## Day 7 — Loss Functions and Evaluation Metrics
+
+**Status:** Completed
+
+### Work completed
+- Implemented Binary Cross-Entropy loss using `BCEWithLogitsLoss`.
+- Implemented Soft Dice Loss.
+- Implemented Combined BCE + Dice Loss.
+- Implemented Dice coefficient.
+- Implemented Intersection over Union (IoU).
+- Tested all implementations using synthetic examples.
+- Verified perfect segmentation metrics.
+- Integrated the losses and metrics with the U-Net and a real cardiac X-ray sample.
+- Visualized the original image, ground-truth mask, probability map, and predicted mask.
+
+### Validation results
+- Synthetic loss and metric tests passed.
+- Perfect segmentation: Dice = 1.0, IoU = 1.0.
+- Real image integration: input, target, and prediction shapes were all `(1, 1, 512, 512)`.
+- All calculations completed successfully on CPU.
+
+### Observations
+The U-Net remains untrained. Near-zero Dice and IoU scores on the real sample are expected and are not indicators of final model performance.
+
+### Files created
+- `src/cardiac_segmentation/losses/segmentation_losses.py`
+- `src/cardiac_segmentation/evaluation/segmentation_metrics.py`
+- `notebooks/07_loss_functions_and_metrics.ipynb`
+
+### Conclusion
+Loss functions and evaluation metrics were successfully implemented, tested, and integrated with the U-Net architecture and real dataset.
