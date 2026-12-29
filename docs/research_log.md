@@ -579,3 +579,14 @@ The U-Net remains untrained. Near-zero Dice and IoU scores on the real sample ar
 
 ### Conclusion
 Loss functions and evaluation metrics were successfully implemented, tested, and integrated with the U-Net architecture and real dataset.
+
+### Day 8 — U-Net Training Pipeline
+- Implemented Trainer class.
+- Implemented training and validation methods.
+- Implemented checkpoint saving.
+- Configured Adam optimizer and Combined BCE-Dice loss.
+- Verified forward pass, backward pass, and optimizer update.
+- Successfully tested training and validation on two resized samples.
+- Verified checkpoint saving and loading.
+- Verified complete fit() execution.
+- Full-scale training remains pending due to CPU computational limitations.
