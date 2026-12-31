@@ -591,3 +591,47 @@ Loss functions and evaluation metrics were successfully implemented, tested, and
 - Verified complete fit() execution.
 - Full-scale training remains pending due to CPU computational limitations.
 
+### Metric	Epoch 1
+Training loss	0.2469
+Validation loss	0.1612
+Validation Dice	0.8315
+Validation IoU	0.7173
+Runtime	70.35 min
+
+### Epochs completed: 2
+- Best validation Dice: 0.8832
+- Best validation IoU: 0.7957
+- Best validation loss: 0.1210
+
+## Day 10 — U-Net Baseline Training
+
+### Experimental Configuration
+- Architecture: U-Net
+- Input resolution: 256 × 256
+- Batch size: 1
+- Optimizer: Adam
+- Learning rate: 0.0001
+- Loss: Combined BCE and Dice Loss
+- Device: CPU
+- Training samples: 1,203
+- Validation samples: 255
+
+### Training Results
+
+| Epoch | Training Loss | Validation Loss | Dice | IoU | Runtime (min) |
+|------:|--------------:|----------------:|-----:|----:|--------------:|
+| 1 | 0.2469 | 0.1612 | 0.8315 | 0.7173 | 70.35 |
+| 2 | 0.1032 | 0.1210 | 0.8832 | 0.7957 | 48.35 |
+| 3 | 0.0768 | 0.1261 | 0.8764 | 0.7878 | 125.06 |
+
+### Observations
+- Training loss decreased across all three epochs.
+- Epoch 2 achieved the best validation loss, Dice and IoU.
+- Epoch 3 showed a slight decline in validation performance.
+- This may indicate early overfitting.
+- Epoch 2 is selected as the best U-Net epoch based on validation performance.
+
+### Conclusion
+The U-Net baseline training pipeline was successfully executed.
+Epoch 2 represents the best observed validation performance.
+The held-out test set remains unused.
