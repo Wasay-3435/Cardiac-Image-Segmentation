@@ -635,3 +635,79 @@ Runtime	70.35 min
 The U-Net baseline training pipeline was successfully executed.
 Epoch 2 represents the best observed validation performance.
 The held-out test set remains unused.
+
+
+## Day 11 — Transformer U-Net Training
+
+### 1. Objective
+
+Train the implemented Transformer U-Net architecture using the established experimental configuration and compare its validation performance with the U-Net baseline.
+
+### 2. Experimental Configuration
+
+- **Architecture:** Transformer U-Net
+- **Input channels:** 1 (grayscale)
+- **Output channels:** 1 (binary segmentation)
+- **Input resolution:** 256 × 256
+- **Batch size:** 1
+- **Training samples:** 1,203
+- **Validation samples:** 255
+- **Training/validation split:** Existing group-aware dataset split
+- **Optimizer:** Adam
+- **Learning rate:** 0.0001
+- **Loss function:** Combined BCE and Dice Loss
+- **Loss weighting:** α = 0.5
+- **Device:** CPU
+- **Random seed:** 464
+- **Number of epochs:** 3
+
+### 3. Training Results
+
+| Epoch | Training Loss | Validation Loss | Validation Dice | Validation IoU | Runtime (minutes) |
+|------:|--------------:|----------------:|----------------:|---------------:|------------------:|
+| 1 | 0.2669 | 0.1369 | 0.8637 | 0.7663 | 29.92 |
+| 2 | 0.0926 | 0.1341 | 0.8689 | 0.7754 | 16.99 |
+| 3 | 0.0712 | 0.1113 | 0.8916 | 0.8085 | 12.23 |
+
+### 4. Observations
+
+- Training loss decreased consistently across all three epochs.
+- Validation loss decreased from 0.1369 in Epoch 1 to 0.1113 in Epoch 3.
+- Validation Dice increased from 0.8637 to 0.8916.
+- Validation IoU increased from 0.7663 to 0.8085.
+- Epoch 3 achieved the best validation loss, Dice coefficient, and IoU.
+- Training runtime decreased across successive epochs.
+- The Transformer U-Net demonstrated promising validation performance with a substantially smaller parameter count than the conventional U-Net.
+- The observed results are based on the validation dataset and do not yet establish generalization performance on the held-out test set.
+
+### 5. Best Model Selection
+
+Epoch 3 was selected as the best Transformer U-Net model based on its lowest validation loss and highest validation Dice and IoU values.
+
+The best model checkpoint is stored at:
+
+`checkpoints/transformer_unet_best.pth`
+
+### 6. Comparison with U-Net Baseline
+
+The best validation results obtained from each architecture are summarized below.
+
+| Metric | U-Net (Epoch 2) | Transformer U-Net (Epoch 3) |
+|---|---:|---:|
+| Training Loss | 0.1032 | 0.0712 |
+| Validation Loss | 0.1210 | 0.1113 |
+| Validation Dice | 0.8832 | 0.8916 |
+| Validation IoU | 0.7957 | 0.8085 |
+| Parameters | 31,030,593 | 1,681,489 |
+
+The Transformer U-Net achieved a higher validation Dice coefficient and IoU, together with a lower validation loss. It also contains substantially fewer trainable parameters.
+
+These findings are preliminary and require confirmation through evaluation on the untouched test set.
+
+### 7. Conclusion
+
+The Transformer U-Net training pipeline was successfully executed for three epochs. Validation performance improved consistently throughout training, with Epoch 3 producing the best observed results.
+
+The training experiment is complete. Both architectures are now prepared for final evaluation using their respective best validation checkpoints.
+
+The held-out test dataset remains unused and reserved for the final comparative evaluation.
